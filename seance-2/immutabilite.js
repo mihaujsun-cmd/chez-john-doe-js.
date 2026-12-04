@@ -15,49 +15,45 @@ function gelerTout(valeur) {
 }
 
 // ---------- Étape 1 : observer le problème (ne pas corriger celle-ci) ----------
-function ajouterAuPanierMauvais(panier, ligne) {
-  panier.push(ligne);
-  return panier;
-}
-
-// ---------- Étape 2 : le panier immuable ----------
-// Interdit : push, splice, sort, reverse, et les affectations du type x.quantite = …
-
-// 3.
+// 3. Nouveau tableau avec la ligne à la fin
 function ajouterAuPanier(panier, ligne) {
-  // À compléter
+  return [...panier, ligne];
 }
 
-// 4.
+// 4. filter garde toutes les lignes sauf celle à retirer
 function retirerDuPanier(panier, platId) {
-  // À compléter
+  return panier.filter((l) => l.platId !== platId);
 }
 
-// 5.
+// 5. map copie uniquement la ligne à modifier
 function changerQuantite(panier, platId, quantite) {
-  // À compléter
+  return panier.map((l) => (l.platId === platId ? { ...l, quantite } : l));
 }
 
-// 6. Du plus grand au plus petit
+// 6. toSorted trie une copie (sort est interdit)
 function trierParQuantite(panier) {
-  // À compléter
+  return panier.toSorted((a, b) => b.quantite - a.quantite);
 }
 
-// ---------- Étape 3 : commandes et carte ----------
-
-// 7.
+// 7. Même logique que la 5
 function changerStatut(liste, id, statut) {
-  // À compléter
+  return liste.map((c) => (c.id === id ? { ...c, statut } : c));
 }
 
-// 8. Prix augmentés de « pourcentage » %, arrondis (Math.round)
+// 8. Chaque plat est copié avec son nouveau prix
 function augmenterLesPrix(liste, pourcentage) {
-  // À compléter
+  return liste.map((p) => ({
+    ...p,
+    prix: Math.round((p.prix * (100 + pourcentage)) / 100),
+  }));
 }
 
-// 9. Nouveau quartier dans commande.adresse
+// 9. Objet imbriqué : il faut copier les deux niveaux
 function demenager(commande, quartier) {
-  // À compléter
+  return {
+    ...commande,
+    adresse: { ...commande.adresse, quartier },
+  };
 }
 
 // ---------- Vérifications : ne pas modifier ----------
