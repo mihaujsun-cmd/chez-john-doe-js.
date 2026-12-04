@@ -7,24 +7,63 @@ import { verifier, bilan } from "../outils/verifier.js";
 // ---------- Étape 1 : le générateur de numéros ----------
 // Renvoie une fonction qui renvoie depart + 1, puis depart + 2, etc.
 function creerGenerateurDeNumeros(depart) {
-  // À compléter
+  let courant = depart;
+  return function() {
+    courant++;
+    return courant;
+  };
 }
 
 // ---------- Étape 2 : la fabrique de remises ----------
 // Renvoie une fonction (prix) => prix remisé, arrondi à l'entier (Math.round)
 function creerRemise(pourcentage) {
-  // À compléter
+  return function(prix) {
+    const remise = prix * (pourcentage / 100);
+    return Math.round(prix - remise);
+  }
 }
 
 // ---------- Étape 3 : le panier aux données privées ----------
-// Renvoie un objet { ajouter, retirer, total, contenu } (voir le tableau du support)
 function creerPanier() {
-  // À compléter
+  let lignes = [];
+  return {
+    ajouter(platId, quantite) {
+      const index = lignes.findIndex((l) => l.platId === platId);
+      if (index !== -1) {
+        lignes[index].quantite += quantite;
+      } else {
+        lignes.push({ platId, quantite });
+      }
+    },
+    retirer(platId) {
+      const index = lignes.findIndex((l) => l.platId === platId);
+      if (index !== -1) {
+        lignes.splice(index, 1);
+      }
+    },
+    total(listePlats) {
+      return lignes.reduce((somme, { platId, quantite }) => {
+        const plat = listePlats.find((p) => p.id === platId);
+        return somme + (plat ? plat.prix * quantite : 0);
+      }, 0);
+    },
+    contenu() {
+      return lignes.map((l) => ({ ...l })); // copie aussi chaque ligne
+    },
+  };
 }
 
 // ---------- Étape 4 (pour aller plus loin) : une seule fois ----------
 function uneSeuleFois(fonction) {
-  // À compléter
+  let resultat;
+  let appelee = false;
+  return function(...args) {
+    if (!appelee) {
+      resultat = fonction(...args);
+      appelee = true;
+    }
+    return resultat;
+  };
 }
 
 // ---------- Vérifications : ne pas modifier ----------
